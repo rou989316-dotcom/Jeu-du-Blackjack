@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu du Blackjack</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Jeu de Blackjack</h1>
+    </header>
+
+    <main>
+        <section id="login">
+            <h2>Connectez-vous</h2>
+            <form id="loginForm">
+                <input type="text" placeholder="Nom d'utilisateur" required>
+                <input type="password" placeholder="Mot de passe" required>
+                <button type="submit">Se connecter</button>
+            </form>
+            <div id="loginMessage"></div>
+        </section>
+
+        <section id="game" style="display: none;">
+            <h2>Votre main</h2>
+            <div id="playerHand"></div>
+            <h3>Score: <span id="playerScore">0</span></h3>
+            <button id="hitButton">Tirer une carte</button>
+            <button id="standButton">Rester</button>
+            <div id="gameMessage"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Blackjack. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // JavaScript pour la connexion
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const username = event.target[0].value;
+            const password = event.target[1].value;
+
+            // Simuler une connexion réussie
+            if (username && password) {
+                // Afficher la section de jeu et cacher la section de connexion
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('game').style.display = 'block';
+
+                // Initialiser le jeu
+                playerHand.push(getRandomCard());
+                playerHand.push(getRandomCard());
+                updateScore();
+            } else {
+                document.getElementById('loginMessage').innerText = "Nom d'utilisateur ou mot de passe incorrect.";
+            }
+        });
+
+        // JavaScript pour le jeu de Blackjack
+        let playerHand = [];
+        let playerScore = 0;
+
+        function getRandomCard() {
+            return Math.floor(Math.random() * 11) + 1; // Carte entre 1 et 11
+        }
+
+        function updateScore() {
+            playerScore = playerHand.reduce((a, b) => a + b, 0);
+            document.getElementById('playerScore').innerText = playerScore;
+            document.getElementById('playerHand').innerText = playerHand.join(', ');
+
+            if (playerScore > 21) {
+                document.getElementById('gameMessage').innerText = "Vous avez dépassé 21 ! Vous avez perdu.";
+                document.getElementById('hitButton').disabled = true;
+                document.getElementById('standButton').disabled = true;
+            }
+        }
+
+        document.getElementById('hitButton').addEventListener('click', function() {
+            playerHand.push(getRandomCard());
+            updateScore();
+        });
+
+        document.getElementById('standButton').addEventListener('click', function() {
+            document.getElementById('gameMessage').innerText = "Vous avez choisi de rester. Votre score final est " + playerScore + ".";
+            document.getElementById('hitButton').disabled = true;
+            document.getElementById('standButton').disabled = true;
+        });
+    </script>
+</body>
+</html>
